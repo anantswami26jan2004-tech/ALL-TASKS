@@ -1,0 +1,14 @@
+Set = 03
+Section C
+
+Q.2.
+
+UPDATE tickets
+SET assign_id = %s,
+    status = 'ASSIGNED',
+    version = version + 1
+WHERE id = %
+  AND tenant_id = %s
+  AND status = 'OPEN'
+  AND version = %s
+RETURNING id, tenant_id, status, assign_id, version;
